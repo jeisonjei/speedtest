@@ -1,0 +1,5 @@
+# speedtest/
+__pycache__/
+*.pyc
+*.pyo
+.gitverse/
