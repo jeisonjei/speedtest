@@ -15,8 +15,7 @@ Python-скрипт для быстрой проверки скорости ин
 **Одна команда — полная установка alias `speedtest`:**
 
 ```powershell
-iwr -Uri "https://raw.githubusercontent.com/jeisonjei/speedtest/master/install.ps1" -OutFile "$env:TEMP\install.ps1"
-& "$env:TEMP\install.ps1"
+iwr https://raw.githubusercontent.com/jeisonjei/speedtest/master/install.ps1 -OutFile $env:TEMP\install.ps1; & $env:TEMP\install.ps1
 ```
 
 После перезапуска терминала будет доступен alias `speedtest`.
