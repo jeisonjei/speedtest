@@ -1,6 +1,6 @@
 ﻿# ============================================
 #  Установка speedtest
-#  Копирует файлы в ~/.speedtest и настраивает alias
+#  Скачивает файлы и копирует в ~/.speedtest
 # ============================================
 
 param(
@@ -10,6 +10,7 @@ param(
 $INSTALL_DIR = Join-Path $env:USERPROFILE ".speedtest"
 $SCRIPT_NAME = "speedtest.ps1"
 $PYTHON_SCRIPT = "internet_speedtest.py"
+$RAW_BASE = "https://raw.githubusercontent.com/jeisonjei/speedtest/master"
 
 function Write-Status($msg, $color = "Green") {
     Write-Host "  $msg" -ForegroundColor $color
@@ -45,26 +46,30 @@ if ($Uninstall) {
 
 Write-Host "`n⚡ Установка speedtest..." -ForegroundColor Cyan
 
-# Копируем файлы
-Write-Host "`n📦 Копирование файлов..." -ForegroundColor Gray
+# Скачиваем файлы из репозитория
+Write-Host "`n📦 Скачивание файлов..." -ForegroundColor Gray
 New-Item -ItemType Directory -Path $INSTALL_DIR -Force | Out-Null
 
-$srcPs1 = Join-Path $PSScriptRoot $SCRIPT_NAME
-$srcPy = Join-Path $PSScriptRoot $PYTHON_SCRIPT
+$dstPs1 = Join-Path $INSTALL_DIR $SCRIPT_NAME
+$dstPy = Join-Path $INSTALL_DIR $PYTHON_SCRIPT
 
-if (-not (Test-Path $srcPs1)) {
-    Write-Host "`n❌ Не найден: $srcPs1" -ForegroundColor Red
-    Write-Host "   Запустите этот скрипт из папки speedtest" -ForegroundColor Red
+try {
+    Invoke-WebRequest -Uri "$RAW_BASE/$SCRIPT_NAME" -OutFile $dstPs1 -UseBasicParsing
+    Write-Status "$SCRIPT_NAME скачан"
+} catch {
+    Write-Host "`n❌ Не удалось скачать $SCRIPT_NAME" -ForegroundColor Red
+    Write-Host "   $_" -ForegroundColor Red
     exit 1
 }
-Copy-Item $srcPs1 (Join-Path $INSTALL_DIR $SCRIPT_NAME) -Force
 
-if (Test-Path $srcPy) {
-    Copy-Item $srcPy (Join-Path $INSTALL_DIR $PYTHON_SCRIPT) -Force
-    Write-Status "$PYTHON_SCRIPT скопирован"
+try {
+    Invoke-WebRequest -Uri "$RAW_BASE/$PYTHON_SCRIPT" -OutFile $dstPy -UseBasicParsing
+    Write-Status "$PYTHON_SCRIPT скачан"
+} catch {
+    Write-Host "`n❌ Не удалось скачать $PYTHON_SCRIPT" -ForegroundColor Red
+    Write-Host "   $_" -ForegroundColor Red
+    exit 1
 }
-
-Write-Status "$SCRIPT_NAME скопирован в $INSTALL_DIR"
 
 # Настраиваем alias в профиле PowerShell
 $profile = Get-Profile
