@@ -10,31 +10,40 @@ Python-скрипт для быстрой проверки скорости ин
 - **Пинг** с анимированным индикатором
 - **Без зависимостей** — только стандартная библиотека Python
 
-## Запуск
+## Установка и запуск
 
-**Windows — без установки Python:**
+**Одна команда — полная установка alias `speedtest`:**
 
-Скопируйте `speedtest.ps1` куда угодно и запускайте из PowerShell:
+```powershell
+iwr -Uri "https://raw.githubusercontent.com/jeisonjei/speedtest/master/install.ps1" -OutFile "$env:TEMP\install.ps1"
+& "$env:TEMP\install.ps1"
+```
+
+После перезапуска терминала будет доступен alias `speedtest`.
+
+**Или вручную — скачайте репозиторий и запустите:**
+
+```powershell
+git clone https://github.com/jeisonjei/speedtest.git
+cd speedtest
+.\install.ps1
+```
+
+**Удаление:**
+
+```powershell
+.\install.ps1 -Uninstall
+```
+
+## Быстрый запуск (без установки)
+
+**Windows — PowerShell:**
 
 ```powershell
 .\speedtest.ps1
 ```
 
-Скрипт сам найдёт Python (через `python` или `py`) или подскажет, как установить.
-
-**С настройкой alias `speedtest`:**
-
-```bash
-python setup.py
-```
-
-После этого alias `speedtest` будет доступен в текущем терминале.
-
-**Или напрямую:**
-
-```bash
-python internet_speedtest.py
-```
+Скрипт сам найдёт Python или подскажет, как установить.
 
 ## Пример вывода
 
