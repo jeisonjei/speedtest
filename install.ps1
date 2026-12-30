@@ -84,6 +84,11 @@ $aliasBlock = @"
 function speedtest {
     & "$INSTALL_DIR\$SCRIPT_NAME" @args
 }
+
+# speedtest-monitor — мониторинг скорости (каждые 5 мин)
+function speedtest-monitor {
+    & "$INSTALL_DIR\$MONITOR_NAME" @args
+}
 "@
 
 if (Test-Path $profile) {

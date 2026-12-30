@@ -302,6 +302,11 @@ def _pulse_ping() -> None:
 
 
 def main() -> int:
+    import argparse
+    parser = argparse.ArgumentParser(description="Быстрая оценка скорости интернета")
+    parser.add_argument("--json", action="store_true", help="Вывести результат в JSON для парсинга")
+    args = parser.parse_args()
+    
     configure_console()
     ctx = ssl_context()
 
@@ -400,6 +405,17 @@ def main() -> int:
         print(f"  Диапазон:    {_c(b, speed_color(down))} Мбит/с")
     print(_c("  ─" * 38, "dim"))
     print()
+
+    # JSON-вывод для парсинга
+    if args.json:
+        import json
+        result = {
+            "download_mbps": round(down, 2) if down else None,
+            "upload_mbps": round(up, 2) if up else None,
+            "ping_ms": round(ping, 1) if ping else None,
+            "bucket": bucket(down) if down else None,
+        }
+        print(json.dumps(result))
 
     return 0
 
